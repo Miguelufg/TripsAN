@@ -96,11 +96,11 @@
             <img class="rounded mx-auto d-block" src="images/logo3.png" alt="Generic placeholder image" width="220" height="220">            
           </div>
           <div class="col-md-9">
-            <h2>Ciclismo</h2>
-            <h6 class="card-title"><strong>Categoría: </strong> <span>En los pueblos</span></h6>
-            <h6 class="card-title"><strong>Publicado: </strong> <span>2022-02-07 </span></h6>
-            <p>Donec id elit non mi porta gravida at eget metus. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Etiam porta sem malesuada magna mollis euismod. Donec sed odio dui. </p>
-            <p><a class="btn btn-secondary" href="#" role="button">Ver detalles &raquo;</a></p>
+           <h2 th:text="${trip.nombre}">Nombre del Trip</h2>
+            <h6 class="card-title"><strong>Categoría: </strong> <span th:text="${trip.categoria}"></span></h6>
+            <h6 class="card-title"><strong>Publicado: </strong> <span th:text="${trip.fechaPublicacion}"></span></h6>
+            <p th:text="${trip.descripcion}">Descripción del trip...</p>
+            <a class="btn btn-secondary" th:href="@{/trips/view/{id}(id=${trip.id})}" role="button">View details &raquo;</a>
           </div>
         </div>          
 		  <hr>	
