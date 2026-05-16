@@ -44,14 +44,14 @@
 
     <main role="main">
 
-      <!-- Main jumbotron for a primary marketing message or call to action -->
+      <!-- Jumbotron -->
       <div class="jumbotron">
         <div class="container">
           <h3>Encuentra los mejores Trips en El Salvador.</h3>
           Puedes buscar por descripción y categoría.
           <form class="form-inline">
-            <input type="text" class="form-control mb-3" id="exampleFormControlInput1" placeholder="Escriba una búsqueda">&nbsp;
-            <select class="custom-select custom-select mb-3">
+            <input type="text" class="form-control mb-3" placeholder="Escriba una búsqueda">&nbsp;
+            <select class="custom-select mb-3">
               <option selected>Seleccione una categoría</option>
               <option value="1">En la montaña</option>
               <option value="2">En la Ciudad</option>
@@ -67,43 +67,26 @@
       <div class="container"> 
         <h2 class="font-weight-bold text-center text-capitalize">DESTACADOS</h2>
         <hr>
-        <div class="row">
+
+        <!-- Bloque dinámico para recorrer todos los trips -->
+        <div class="row mb-4" th:each="trip : ${trips}">
           <div class="col-md-3">            
-            <img class="rounded mx-auto d-block" src="images/logo1.png" alt="Generic placeholder image" width="220" height="220">            
+            <img class="img-fluid rounded mx-auto d-block" 
+                 th:src="@{'/imagenes/' + ${trip.imagen}}" 
+                 alt="Imagen del Trip" 
+                 style="max-width:220px;">            
           </div>
           <div class="col-md-9">
-            <h2>Senderismo</h2>
-            <h6 class="card-title"><strong>Categoría: </strong> <span>En la montaña</span></h6>
-            <h6 class="card-title"><strong>Publicado: </strong> <span>2022-01-01 </span></h6>                
-            <p>Donec id elit non mi porta gravida at eget metus. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Etiam porta sem malesuada magna mollis euismod. Donec sed odio dui. </p>
-            <p><a class="btn btn-secondary" href="#" role="button">View details &raquo;</a></p>            
-          </div>
-        </div>  
-        <div class="row">
-          <div class="col-md-3">            
-            <img class="rounded mx-auto d-block" src="imagenes/logo.png" alt="Generic placeholder image" width="220" height="220">            
-          </div>
-          <div class="col-md-9">
-            <h2>Carreras en saco</h2>
-            <h6 class="card-title"><strong>Categoría: </strong> <span>En la Ciudad</span></h6>
-            <h6 class="card-title"><strong>Publicado: </strong> <span>2022-01-05 </span></h6>
-            <p>Donec id elit non mi porta gravida at eget metus. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Etiam porta sem malesuada magna mollis euismod. Donec sed odio dui. </p>
-            <p><a class="btn btn-secondary" href="#" role="button">Ver detalles &raquo;</a></p>
-          </div>
-        </div>  
-        <div class="row">
-          <div class="col-md-3">            
-            <img class="rounded mx-auto d-block" src="images/logo3.png" alt="Generic placeholder image" width="220" height="220">            
-          </div>
-          <div class="col-md-9">
-           <h2 th:text="${trip.nombre}">Nombre del Trip</h2>
-            <h6 class="card-title"><strong>Categoría: </strong> <span th:text="${trip.categoria}"></span></h6>
-            <h6 class="card-title"><strong>Publicado: </strong> <span th:text="${trip.fechaPublicacion}"></span></h6>
+            <h2 th:text="${trip.nomTrip}">Nombre del Trip</h2>
+            <h6><strong>Detalles: </strong> <span th:text="${trip.detalle}">Información adicional</span></h6>
+            <h6><strong>Publicado: </strong> <span th:text="${#dates.format(trip.fecha, 'dd-MM-yyyy')}"></span></h6>
+            <h6><strong>Costo: </strong> <span th:text="${trip.costo}"></span></h6>
             <p th:text="${trip.descripcion}">Descripción del trip...</p>
-            <a class="btn btn-secondary" th:href="@{/trips/view/{id}(id=${trip.id})}" role="button">View details &raquo;</a>
+            <a class="btn btn-secondary" th:href="@{/trips/detalle/{id}(id=${trip.id})}" role="button">Ver detalles &raquo;</a>
           </div>
-        </div>          
-		  <hr>	
+        </div>  
+
+        <hr>    
       </div> <!-- /container -->
 
     </main>
@@ -111,16 +94,15 @@
     <footer class="footer">
       <div class="container">
         <p>
-          &copy; 2022 TripApp, Inc. | WebApp Desarrollada con Spring Boot 2.1.2 | Demo Clase | &middot; <a href="#">Privacy</a>
-          &middot; <a href="#">Terms</a>
+          &copy; 2026 TripApp, Inc. | WebApp Desarrollada con Spring Boot | Demo Clase | &middot; 
+          <a href="#">Privacy</a> &middot; <a href="#">Terms</a>
         </p>
       </div>
     </footer>
 
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
+    <!-- Bootstrap core JavaScript -->
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
     <script src="bootstrap/js/bootstrap.min.js"></script>
   </body>
 </html>
+

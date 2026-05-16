@@ -23,7 +23,7 @@ public class TripController {
     public String verDetalle(@PathVariable("id") int idTrip, Model model) {
         System.out.println("IdTrip es: " + idTrip);
         model.addAttribute("idTrip", idTrip);
-        return "trips/detalle"; // nombre de la vista Thymeleaf
+        return "detalle"; // nombre de la vista Thymeleaf
     }
 	
 	 @GetMapping("/delete")

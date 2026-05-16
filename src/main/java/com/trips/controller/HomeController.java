@@ -25,6 +25,8 @@ public class HomeController {
 
     @GetMapping("/")
     public String mostrarHome(Model model) {
+        List<Trip> lista = getTrips();   // obtenemos los 4 trips
+        model.addAttribute("trips", lista); // enviamos la lista al modelo
         model.addAttribute("mensaje", "hola mundo");
         return "home";
     }
@@ -49,7 +51,7 @@ public class HomeController {
         trip.setFecha(new Date());
         trip.setCosto(10.0);
         trip.setCalificacion(5);
-        trip.setImagen("volcatenango.jpg");
+        trip.setImagen("trip01.png");
         trip.setDetalle("Incluye equipo de seguridad y guía especializado");
         trip.setActivo(true);
 

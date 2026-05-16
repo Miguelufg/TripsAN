@@ -5,14 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="">
-    <link rel="icon" href="favicon.ico">
-
+    
     <title>TripApp | Aplicación para publicar Ofertas de Vacil en El Salvador.</title>
     <!-- Bootstrap core CSS -->
-    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Custom styles for this template -->
-    <link href="bootstrap/css/jumbotron.css" rel="stylesheet">
-    <link href="bootstrap/css/sticky-footer-navbar.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    
+    
   </head>
 
   <body>
@@ -47,46 +45,62 @@
       <div class="container"> 
 
         <div class="row">
-          <div class="col-md-3">            
-            <img class="rounded mx-auto d-block" src="images/logo3.png" alt="Generic placeholder image" width="220" height="220">            
+          <div class="col-md-3">
+            <img class="img-fluid rounded mx-auto d-block" 
+                 th:src="@{'/imagenes/' + ${trip.imagen}}" 
+                 alt="Imagen del viaje">
           </div>
           <div class="col-md-9">
             <div class="card">
-              <h4 class="card-header">Trip: <strong>Rapel en Volcatenango</strong></h4>              
+              <h4 class="card-header">
+                Trip: <strong th:text="${trip.nomTrip}"></strong>
+              </h4>
               <div class="card-body">
-                <h5 class="card-title"><strong>Categoría: </strong> <span>Nombre la categoría</span></h5>
-                <h6 class="card-title"><strong>Publicado: </strong> <span>2019-01-01 </span></h6>                
-                <h6 class="card-title"><strong>Costo: </strong><span>$90</span></h6>
-                <p class="card-text">Aca va la descripcion corta del Trip</p>
-                
-                <div class="card bg-light mb-3" >
-                  <div class="card-body">
-                    <h5 class="card-title">Detalles del Trip</h5>
-                    <p class="card-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
-                  </div>
-                </div>   
-                <a class="btn btn-primary" href="#" role="button" title="Quiero comprar este Trip."><i class="fas fa-file" aria-hidden="true"></i> Comprar</a>                            
+                <h5 class="card-title">
+                  <strong>Detalles: </strong> 
+                  <span th:text="${trip.detalle}">Información adicional</span>
+                </h5>
+                <h6 class="card-title">
+                  <strong>Publicado: </strong> 
+                  <span th:text="${#dates.format(trip.fecha, 'dd-MM-yyyy')}"></span>
+                </h6>
+                <h6 class="card-title">
+                  <strong>Costo: </strong>
+                  <span th:text="${trip.costo}"></span>
+                </h6>
+                <p class="card-text" th:text="${trip.descripcion}"></p>
               </div>
-            </div>  
+            </div>
           </div>
         </div>
+       
+        <div class="card bg-light mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Detalles del Trip</h5>
+            <p class="card-text">
+              Incluye equipo de seguridad y guía especializado.
+            </p>
+          </div>
+        </div>   
 
+        <a class="btn btn-primary" href="#" role="button" title="Quiero comprar este Trip.">
+          <i class="fas fa-file" aria-hidden="true"></i> Comprar
+        </a>                            
       </div>
     </main>
 
     <footer class="footer">
       <div class="container">
         <p>
-          &copy; 2022 TripApp, Inc. | WebApp Desarrollada con Spring Boot 2.1.2 | Demo Clase | &middot; <a href="#">Privacy</a>
-          &middot; <a href="#">Terms</a>
+          &copy; 2026 TripApp, Inc. | WebApp Desarrollada con Spring Boot | Demo Clase | &middot; 
+          <a href="#">Privacy</a> &middot; <a href="#">Terms</a>
         </p>
       </div>
     </footer>
 
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
+    <!-- Bootstrap core JavaScript -->
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
-    <script src="bootstrap/js/bootstrap.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    
   </body>
 </html>
